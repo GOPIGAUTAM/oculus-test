@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Realistic Space 360° VR – Quest</title>
+  <meta name="viewport" content="width=device-width, user-scalable=no">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+<body>
+
+<a-scene background="color: #000" vr-mode-ui="enabled: true">
+
+  <!-- Deep space nebula background (slowly rotating) -->
+  <a-sky src="https://raw.githubusercontent.com/aframevr/assets/master/360-image-gallery-boilerplate/img/cosmic-nebula.jpg"
+         rotation="0 0 0"
+         animation="property: rotation; to: 0 360 0; loop: true; dur: 180000; easing: linear">
+  </a-sky>
+
+  <!-- Realistic Earth (NASA Blue Marble) – placed far away -->
+  <a-sphere position="0 1.5 -18"
+            radius="5"
+            src="https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg"
+            normal-map="https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_normal_2048.jpg"
+            metalness="0.1" roughness="0.8"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 80000; easing: linear">
+  </a-sphere>
+
+  <!-- Realistic Moon – orbiting Earth -->
+  <a-sphere position="10 2 -16"
+            radius="1.4"
+            src="https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/moon_1024.jpg"
+            metalness="0" roughness="1"
+            animation="property: object3D.position.x; from: 10; to: -10; loop: true; dur: 60000; dir: alternate; easing: easeInOutSine"
+            animation__rot="property: rotation; to: 0 360 0; loop: true; dur: 40000">
+  </a-sphere>
+
+  <!-- Glowing Sun (far away) -->
+  <a-sphere position="-40 20 -60"
+            radius="12"
+            emissive="#ffaa33" emissiveIntensity="0.8"
+            material="shader: flat">
+    <a-animation attribute="rotation" to="0 360 0" dur="120000" repeat="indefinite"></a-animation>
+  </a-sphere>
+
+  <!-- Flying stars / dust particles coming toward you -->
+  <a-entity position="0 0 -5" particle-system="preset: dust; particleCount: 4000; color: #ffffff,#aaccff; size: 0.4; velocityValue: 0 0 8; velocitySpread: 6 6 0; opacity: 0.8"></a-entity>
+
+  <!-- EXIT VR button – always visible in headset -->
+  <a-plane position="0 -2.8 -4"
+           width="3" height="1.2"
+           color="#c22"
+           material="shader: flat"
+           text="value: EXIT VR; color: white; align: center; font: roboto; width: 8"
+           class="clickable"
+           event-set__click="_event: click; _target: #scene; _call: exitVR">
+  </a-plane>
+
+</a-scene>
+
+<script>
+// Simple exit function
+AFRAME.registerComponent('exit-vr', {
+  init: function () {
+    this.el.addEventListener('click', () => {
+      this.el.sceneEl.exitVR();
+    });
+  }
+});
+document.querySelector('a-plane').setAttribute('exit-vr', '');
+</script>
+
+</body>
+</html>
